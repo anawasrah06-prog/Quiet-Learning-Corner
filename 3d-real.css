@@ -1,0 +1,64 @@
+/* ================= طبقة 3D ثابتة =================
+   عمق حقيقي بدون أي حركة تلقائية: الخلفية والصور واقفة، لا دوران ولا طفو ولا ميلان مع المؤشر.
+   الحركة الوحيدة تأتي من لمسة الطفل (ضغط زر، قلب بطاقة). */
+
+/* ---------- مشهد الخلفية (ثابت) ---------- */
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px}
+#scene .world{position:absolute;inset:0;transform-style:preserve-3d}
+#scene .fc{position:absolute;transform-style:preserve-3d;transform:rotateX(var(--a)) rotateY(var(--b))}
+:root.hc #scene{display:none}
+
+/* ---------- مكعّب عام ---------- */
+.cube3{--s:80px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.cube3>i{position:absolute;inset:0;display:block;border:2px solid rgba(255,255,255,.55);background:var(--fc,rgba(15,107,106,.25));background-size:cover;background-position:center}
+.cube3>i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube3>i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));filter:brightness(.9)}
+.cube3>i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s)/2));filter:brightness(.8)}
+.cube3>i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.88)}
+.cube3>i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2));filter:brightness(1.08)}
+.cube3>i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.7)}
+
+/* مكعّب الشعار: واقف وثابت */
+.hero3d{display:grid;place-items:center;perspective:800px;height:8rem;margin:.2rem 0;position:relative}
+.hero3d .spin3{transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-24deg)}
+.hero3d .cube3>i{background-image:url(../img/logo.jpg);border-color:#fff}
+.hero3d::after{content:"";position:absolute;width:7rem;height:1.1rem;margin-top:7rem;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);pointer-events:none}
+
+/* ---------- الأحرف والأرقام الكبيرة: عمق ثابت ---------- */
+.big,.time{filter:none!important}
+.big[data-t],.time[data-t]{position:relative;transform-style:preserve-3d;
+  transform:perspective(700px) rotateX(-6deg) rotateY(-12deg);text-shadow:0 14px 10px var(--shd)}
+.big[data-t]::before,.big[data-t]::after,.time[data-t]::before,.time[data-t]::after{
+  content:attr(data-t);position:absolute;inset:0;pointer-events:none;
+  color:color-mix(in srgb,var(--primary) 55%,#000);filter:brightness(.6);text-shadow:none;
+  white-space:inherit;word-break:inherit}
+.big[data-t]::before,.time[data-t]::before{transform:translateZ(-10px)}
+.big[data-t]::after,.time[data-t]::after{transform:translateZ(-20px)}
+
+/* ---------- مفاتيح الإجابة ---------- */
+.opt{transform-style:preserve-3d;transform:perspective(700px) rotateX(9deg);transform-origin:50% 100%}
+.opt:hover:not(:disabled){transform:perspective(700px) rotateX(0) translateY(-4px)}
+.opt:active:not(:disabled){transform:perspective(700px) rotateX(0) translateY(5px)}
+.opt .ic{display:block;transform:translateZ(26px);filter:drop-shadow(0 8px 4px var(--shd))}
+.step .e{display:inline-block}
+
+/* ---------- بطاقات الذاكرة: قلب عند اللمس فقط ---------- */
+.card{transform-style:preserve-3d}
+.card.flp{animation:flip3 .4s ease-out}
+@keyframes flip3{from{transform:perspective(500px) rotateY(90deg)}to{transform:perspective(500px) rotateY(0)}}
+
+/* ---------- الشعار وصورتك: ثابتان تماماً ---------- */
+.logo{box-shadow:0 4px 0 var(--edgeL),0 10px 12px var(--shd)}
+.cr img{box-shadow:0 6px 0 var(--edgeL),0 14px 0 var(--edgeL),0 28px 30px var(--shd)}
+
+/* ---------- كرات الألوان ---------- */
+.sw:hover{transform:translateY(-3px)}
+
+/* ---------- إتاحة ---------- */
+body.calm .tile .e,body.calm .tile b{transform:translateZ(30px)}
+:root.hc .hero3d{display:none}
+:root.hc .big[data-t],:root.hc .time[data-t]{transform:none;text-shadow:none}
+:root.hc .big[data-t]::before,:root.hc .big[data-t]::after{color:#000;filter:none}
+:root.hc .tile,:root.hc .tile:hover{transform:none;background-image:none}
+:root.hc .tile .e,:root.hc .tile b{transform:none}
+@media (prefers-reduced-motion:reduce){.card.flp{animation:none}}

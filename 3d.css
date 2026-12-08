@@ -1,0 +1,92 @@
+
+/* ================= 3D LAYER ================= */
+:root{--shd:rgba(10,45,45,.28);--hi:rgba(255,255,255,.7);--edgeL:color-mix(in srgb,var(--line) 70%,#000)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shd:rgba(0,0,0,.6);--hi:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--shd:rgba(0,0,0,.6);--hi:rgba(255,255,255,.12)}
+
+body{background:
+ radial-gradient(1100px 600px at 90% -10%,color-mix(in srgb,var(--primary) 18%,transparent),transparent 62%),
+ radial-gradient(900px 520px at 0% 105%,color-mix(in srgb,var(--sun) 24%,transparent),transparent 62%),
+ var(--bg);background-attachment:fixed}
+:root.hc body{background:var(--bg)}
+main{padding-bottom:3rem}
+.grid{gap:1.3rem}.opts{gap:1.1rem}.steps{gap:1.1rem}.cards{gap:1rem}
+
+/* header + pill */
+header{border-bottom:0;border-radius:0 0 24px 24px;
+ box-shadow:inset 0 2px 0 var(--hi),0 4px 0 var(--edgeL),0 8px 0 var(--edgeL),0 18px 26px var(--shd)}
+.pill{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #C9971F,0 8px 10px var(--shd);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* keycap buttons */
+.btn,.icon,.back,.chip,.opt,.step,.card{
+ transition:transform .09s,box-shadow .09s;position:relative}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 0 color-mix(in srgb,var(--primary) 55%,#000),0 14px 16px var(--shd)}
+.btn.alt{background-image:none;background:var(--card);
+ box-shadow:inset 0 2px 0 var(--hi),0 6px 0 color-mix(in srgb,var(--primary) 60%,#000),0 14px 16px var(--shd)}
+.icon,.back,.chip{box-shadow:inset 0 2px 0 var(--hi),0 5px 0 var(--edgeL),0 11px 12px var(--shd)}
+.back{background:var(--card);box-shadow:inset 0 2px 0 var(--hi),0 5px 0 color-mix(in srgb,var(--primary) 60%,#000),0 11px 12px var(--shd)}
+.chip{box-shadow:inset 0 2px 0 var(--hi),0 4px 0 color-mix(in srgb,var(--ac,var(--line)) 60%,#000),0 9px 10px var(--shd)}
+.opt,.step,.card{background:var(--card);
+ box-shadow:inset 0 2px 0 var(--hi),0 6px 0 var(--edgeL),0 14px 16px var(--shd)}
+.opt:hover:not(:disabled),.card:hover:not(:disabled){transform:translateY(-3px)}
+.btn:active,.icon:active,.back:active,.chip:active,.opt:active:not(:disabled),.step:active,.card:active{
+ transform:translateY(5px);box-shadow:inset 0 2px 0 var(--hi),0 1px 0 var(--edgeL),0 3px 5px var(--shd)}
+.btn:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 color-mix(in srgb,var(--primary) 55%,#000),0 3px 5px var(--shd)}
+.opt.good,.card.ok{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 0 color-mix(in srgb,var(--ok) 55%,#000),0 14px 16px var(--shd)}
+.step[aria-pressed="true"]{transform:translateY(4px);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 2px 0 color-mix(in srgb,var(--ok) 55%,#000),0 5px 8px var(--shd)}
+.opt:disabled{box-shadow:inset 0 2px 0 var(--hi),0 3px 0 var(--edgeL),0 6px 8px var(--shd)}
+
+/* tiles: tilt card with thickness */
+.tile{--edge:color-mix(in srgb,var(--ac,var(--line)) 58%,#000);
+ transform-style:preserve-3d;
+ transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+ transition:transform .12s ease-out,box-shadow .12s;
+ background-image:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);
+ box-shadow:inset 0 2px 0 var(--hi),0 2px 0 var(--edge),0 4px 0 var(--edge),0 6px 0 var(--edge),0 8px 0 var(--edge),0 22px 26px var(--shd)}
+.tile:hover,.tile:focus-visible{--ty:-6px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty))}
+.tile:active{--ty:5px;transform:perspective(800px) translateY(5px);
+ box-shadow:inset 0 2px 0 var(--hi),0 2px 0 var(--edge),0 4px 0 var(--edge),0 8px 10px var(--shd)}
+.tile .e{display:inline-block;align-self:flex-start;transform:translateZ(46px);
+ filter:drop-shadow(0 3px 0 rgba(0,0,0,.16)) drop-shadow(0 12px 7px var(--shd))}
+.tile b{transform:translateZ(22px);display:block}
+
+/* panel slab */
+.panel{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%);
+ box-shadow:inset 0 2px 0 var(--hi),0 4px 0 var(--edgeL),0 8px 0 var(--edgeL),0 12px 0 var(--edgeL),0 30px 40px var(--shd);margin-bottom:1.2rem}
+.ch::after{box-shadow:0 2px 0 rgba(0,0,0,.12)}
+
+/* big characters + timer: extruded */
+.big{filter:drop-shadow(1px 2px 0 color-mix(in srgb,var(--primary) 55%,var(--card))) drop-shadow(2px 4px 0 color-mix(in srgb,var(--primary) 55%,var(--card))) drop-shadow(3px 6px 0 color-mix(in srgb,var(--primary) 55%,var(--card))) drop-shadow(0 16px 10px var(--shd))}
+.time{filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--primary) 45%,var(--card))) drop-shadow(0 12px 8px var(--shd))}
+
+/* progress bar: sunken track + glossy fill */
+.bar{box-shadow:inset 0 6px 9px rgba(0,0,0,.28),0 2px 0 var(--hi)}
+.bar i{background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.3)}
+
+/* colour swatches: spheres (overlay so inline colours stay intact) */
+.sw{position:relative;box-shadow:0 6px 0 rgba(0,0,0,.22),0 12px 12px var(--shd)}
+.sw::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 42%),radial-gradient(circle at 72% 82%,rgba(0,0,0,.32),rgba(0,0,0,0) 58%)}
+
+/* puzzle / memory / stage */
+.slot{box-shadow:inset 0 6px 10px rgba(0,0,0,.2),0 2px 0 var(--hi)}
+.slot.ok{box-shadow:inset 0 2px 0 var(--hi),0 5px 0 color-mix(in srgb,var(--ok) 55%,#000),0 10px 12px var(--shd)}
+.pc{box-shadow:inset 0 2px 0 var(--hi),0 5px 0 var(--edgeL),0 11px 12px var(--shd)}
+.pc.dg{box-shadow:0 10px 0 var(--edgeL),0 26px 28px var(--shd)}
+.tray,.strip{box-shadow:inset 0 5px 9px rgba(0,0,0,.14)}
+.cvw{box-shadow:0 4px 0 var(--edgeL),0 8px 0 var(--edgeL),0 24px 32px var(--shd)}
+.bw{box-shadow:inset 0 8px 16px rgba(0,0,0,.2),0 3px 0 var(--hi)}
+.bb{filter:drop-shadow(0 8px 5px var(--shd))}
+#set{box-shadow:0 -4px 0 var(--primary),0 -14px 30px var(--shd)}
+
+/* respect accessibility switches */
+body.calm .tile,body.calm .tile:hover,body.calm .tile:focus-visible{transform:none}
+body.calm .tile .e,body.calm .tile b{transform:none}
+@media (prefers-reduced-motion:reduce){.tile,.tile:hover,.tile:focus-visible{transform:none}.tile .e,.tile b{transform:none}}
+:root.hc .tile,:root.hc .tile:hover{transform:none;background-image:none}
+:root.hc .tile .e,:root.hc .tile b{transform:none}
+:root.hc .big,:root.hc .time,:root.hc .tile .e{filter:none}
+@media(max-width:480px){.tile .e{transform:translateZ(30px)}.grid{gap:1rem}}

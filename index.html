@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><script src="js/lang-init.js"></script><meta name="theme-color" content="#0B6E6E"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ركن التعلّم الهادئ</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/3d.css">
+<link rel="stylesheet" href="css/3d-real.css">
+<link rel="stylesheet" href="css/3d-tools.css">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<header>
+  <h1>🌿 ركن التعلّم الهادئ</h1>
+  <span class="pill" aria-live="polite">⭐ <span id="stars">0</span></span>
+  <button class="icon" id="setBtn" aria-label="الإعدادات" aria-expanded="false">⚙️</button>
+</header>
+
+<main>
+  <section id="home">
+    <p class="hello">أهلاً بك! اختر نشاطاً</p>
+    <p class="sub">كل نشاط قصير وبدون وقت محدّد. لا يوجد خطأ، فقط جرّب من جديد.</p>
+    <p class="warn" id="hw" hidden>🔇 جهازك لا يحتوي صوتاً عربياً، لذلك لن تُنطق الكلمات. أندرويد: الإعدادات ← اللغة ← الإخراج الصوتي (TTS) ← حمّل العربية. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية. ويندوز: الإعدادات ← الوقت واللغة ← الكلام ← أضف أصواتاً ← العربية. بعدها أعد فتح الصفحة.</p>
+    <div class="grid" id="tiles"></div>
+  </section>
+
+  <section id="v-emo" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>بطاقات المشاعر</h2><div id="q-emo"></div></div>
+  </section>
+
+  <section id="v-let" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>أصوات الحروف</h2><div id="q-let"></div></div>
+  </section>
+
+  <section id="v-num" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>نعدّ معاً</h2><div id="q-num"></div></div>
+  </section>
+
+  <section id="v-sch" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>جدول يومي مصوّر</h2><p class="sub">اضغط على كل خطوة بعد أن تنتهي منها.</p><div class="steps" id="steps"></div><p class="msg" id="sch-msg"></p><button class="btn alt" id="sch-reset">ابدأ يوماً جديداً</button></div>
+  </section>
+
+  <section id="v-gen" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2 id="gt"></h2><div id="q-gen"></div></div>
+  </section>
+
+  <section id="v-mem" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>لعبة الذاكرة</h2><p class="sub">اقلب بطاقتين وجد الصورتين المتشابهتين.</p><div id="mem"></div><p class="msg" id="mmsg" role="status"></p><button class="btn alt" id="mnew">العب من جديد</button></div>
+  </section>
+
+  <section id="v-tim" hidden>
+    <button class="back">← رجوع</button>
+    <div class="panel"><h2>مؤقّت التركيز</h2><p class="sub">اختر مدة قصيرة وأنجز مهمة واحدة فقط.</p>
+      <div class="time" id="tm">00:00</div><div class="bar"><i id="pb"></i></div>
+      <div class="row"><button class="btn" data-m="1">دقيقة</button><button class="btn" data-m="3">٣ دقائق</button><button class="btn" data-m="5">٥ دقائق</button><button class="btn alt" id="tstop">إيقاف</button></div>
+      <p class="msg" id="tmsg"></p></div>
+  </section>
+</main>
+
+<div id="set" hidden role="dialog" aria-label="إعدادات الوصول">
+  <h2>إعدادات الوصول</h2>
+  <div class="opt-row"><span>حجم الخط</span><span class="row"><button class="btn alt" id="sm" aria-label="تصغير الخط">أ-</button><button class="btn alt" id="lg" aria-label="تكبير الخط">أ+</button></span></div>
+  <label class="opt-row"><span>نغمات التشجيع</span><input type="checkbox" id="o-voice"></label>
+  <label class="opt-row"><span>تباين عالٍ</span><input type="checkbox" id="o-hc"></label>
+  <label class="opt-row"><span>بدون حركة</span><input type="checkbox" id="o-calm"></label>
+  <label class="opt-row"><span>تباعد مريح للقراءة</span><input type="checkbox" id="o-dys"></label>
+  <p class="warn" id="vw">لم أجد صوتاً عربياً في جهازك. أضف صوتاً عربياً من إعدادات النظام (اللغة والكلام) لتسمع الكلمات بالعربية.</p>
+  <div class="row" style="margin-top:1rem"><button class="btn" id="setClose">تم</button></div>
+</div>
+
+<footer>التقدّم يُحفظ على هذا الجهاز فقط.</footer>
+<script src="js/app.js"></script>
+<script src="js/3d-tools.js"></script>
+<script src="js/puzzles2.js"></script>
+<script src="js/3d-real.js"></script>
+<script src="js/enhancements.js"></script>
+<script src="js/session-and-tools.js"></script>
+</body>
+</html>

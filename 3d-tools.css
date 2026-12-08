@@ -1,0 +1,76 @@
+/* ===== أقسام قابلة للفتح + وسائل ثلاثية الأبعاد ===== */
+
+/* ---------- الأقسام (أكورديون) ---------- */
+#cats{margin-top:.6rem}
+.cat{margin:0 0 1.3rem;scroll-margin-top:calc(var(--hh,70px) + 12px + env(safe-area-inset-top,0px))}
+.cath{display:flex;align-items:center;gap:.8rem;width:100%;min-height:72px;padding:.6rem 1.1rem;
+  border:3px solid color-mix(in srgb,var(--ac,var(--line)) 40%,var(--line));
+  border-inline-start:14px solid var(--ac,var(--primary));border-radius:22px;
+  background:var(--card);background-image:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%);
+  color:var(--ink);font-weight:700;font-size:1.2rem;text-align:start;
+  box-shadow:inset 0 2px 0 var(--hi),0 6px 0 color-mix(in srgb,var(--ac,var(--primary)) 55%,#000),0 14px 16px var(--shd);
+  transition:transform .09s,box-shadow .09s}
+.cath:hover{transform:translateY(-3px)}
+.cath:active{transform:translateY(5px);box-shadow:inset 0 2px 0 var(--hi),0 1px 0 color-mix(in srgb,var(--ac,var(--primary)) 55%,#000),0 3px 5px var(--shd)}
+.cath[aria-expanded="true"]{transform:translateY(4px);
+  box-shadow:inset 0 2px 0 var(--hi),0 2px 0 color-mix(in srgb,var(--ac,var(--primary)) 55%,#000),0 5px 8px var(--shd)}
+.cath .ce{font-size:2.3rem;line-height:1;filter:drop-shadow(0 4px 3px var(--shd))}
+.cath .ct{flex:1}
+.cath .cn{background:var(--ac,var(--primary));color:var(--card);border-radius:99px;min-width:2.1rem;padding:0 .6rem;text-align:center;font-size:.9rem}
+.cath .cx{font-size:1.4rem;transition:transform .2s}
+.cath[aria-expanded="true"] .cx{transform:rotate(180deg)}
+.catb{padding:1.2rem .2rem .6rem}
+.catb[hidden]{display:none}
+@media(min-width:700px){.cath{min-height:80px;font-size:1.35rem}.cath .ce{font-size:2.6rem}}
+body.calm .cath,body.calm .cath .cx{transition:none}
+
+/* ---------- المكعّب العام (وجوه حقيقية) ---------- */
+.stage3{display:grid;place-items:center;perspective:900px;padding:1.4rem 0;min-height:var(--m,170px)}
+.stage3.tall{--m:330px;align-items:end}
+.cb{--s:120px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cb .fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:calc(var(--s)*.09);
+  background:var(--card);color:var(--ink);backface-visibility:hidden;overflow:hidden;text-align:center;line-height:1.1}
+.cb .f1{transform:translateZ(calc(var(--s)/2))}
+.cb .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 999px rgba(0,0,0,.10)}
+.cb .f3{transform:rotateY(180deg) translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 999px rgba(0,0,0,.20)}
+.cb .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 999px rgba(0,0,0,.12)}
+.cb .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 999px rgba(255,255,255,.18)}
+.cb .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 999px rgba(0,0,0,.30)}
+.cb.cl .fc{background:var(--c,#42A5F5);border-color:rgba(0,0,0,.35)}
+.cb .fb{font-size:calc(var(--s)*.4);font-weight:700;line-height:1}
+.cb .fp{font-size:calc(var(--s)*.27);line-height:1.1}
+.cb .fs{font-size:calc(var(--s)*.12);font-weight:700}
+.cb .fd{font-size:calc(var(--s)*.09);letter-spacing:.05em;max-width:90%;word-break:break-all}
+.cb .fn{background:rgba(255,255,255,.88);color:#111;border-radius:99px;padding:.1rem .7rem;font-weight:700;font-size:calc(var(--s)*.14)}
+.cb .fc.has-pic{justify-content:space-evenly}
+
+/* النرد */
+.cb.die .fc{background:#FFFDF5;color:#222;border-color:#8a7d5c}
+.pg{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:76%;height:76%}
+.pg i{display:block;place-self:center;width:64%;aspect-ratio:1;border-radius:50%}
+.pg i.on{background:#222;box-shadow:inset 0 3px 3px rgba(255,255,255,.25)}
+
+/* مجسّمات */
+.sh3{display:block;filter:drop-shadow(0 12px 8px var(--shd))}
+.py{position:relative;width:110px;height:110px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-28deg)}
+.py i{position:absolute;display:block}
+.py .pf{left:0;top:-13px;width:110px;height:123px;transform-origin:50% 100%;clip-path:polygon(50% 0,0 100%,100% 100%)}
+.py .pb{left:0;top:55px;width:110px;height:110px;transform:rotateX(90deg);background:#4E342E}
+
+/* عدّ المكعبات وبناء البرج */
+.cl3{display:flex;flex-wrap:wrap;gap:30px 26px;justify-content:center;max-width:320px;transform-style:preserve-3d;transform:rotateX(-30deg) rotateY(-24deg)}
+.tw{display:flex;flex-direction:column-reverse;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-28deg)}
+.tw .cb:last-child{animation:dropin .3s ease-out}
+@keyframes dropin{from{translate:0 -40px;opacity:0}to{translate:0 0;opacity:1}}
+.cnt3{font-size:3rem;font-weight:700;margin:.2rem 0}
+.row3{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;direction:ltr}
+.btn.big3{min-width:76px;font-size:1.6rem}
+
+body.calm .cb{transition:none}
+:root.hc .cb .fc{border-color:#000}
+@media(max-width:480px){.cath{font-size:1.05rem;min-height:66px}.cath .ce{font-size:2rem}}
+
+/* زر الخروج من ركن المعلم يظهر فقط عند الحاجة */
+#lk[hidden]{display:none}

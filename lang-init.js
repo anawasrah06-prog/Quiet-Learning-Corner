@@ -1,0 +1,1 @@
+var LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q;return JSON.parse(localStorage.getItem('rukn')||'{}').lang==='en'?'en':'ar'}catch(e){return 'ar'}})();if(LANG==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
